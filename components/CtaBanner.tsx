@@ -12,7 +12,7 @@ export default function CtaBanner() {
           <div className="lg:col-span-8 flex flex-col gap-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#191a23] text-white text-xs font-bold uppercase tracking-wider w-fit">
               <Zap className="w-3.5 h-3.5 text-[#b9ff66]" />
-              <span>Sprint-Ready Architecture</span>
+              <span>Direct Freelance Delivery</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#191a23] tracking-tight leading-tight">
@@ -20,8 +20,8 @@ export default function CtaBanner() {
             </h3>
 
             <p className="text-sm sm:text-base text-[#2e4f00] font-medium max-w-2xl leading-relaxed">
-              Schedule an architecture discovery session with our lead engineering strategists.
-              We diagnose your workflow bottlenecks and deliver a phased technical plan before you commit a single dollar.
+              Book a discovery call directly with me. I&apos;ll look at your workflow bottlenecks
+              and share a clear, phased technical plan before you commit a single dollar.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2 text-xs font-bold text-[#191a23]">
@@ -31,11 +31,11 @@ export default function CtaBanner() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Shield className="w-4 h-4 text-[#191a23]" />
-                <span>Mutual NDA Signed Upfront</span>
+                <span>Mutual NDA Available</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#191a23]" />
-                <span>Direct Lead Engineer Talk</span>
+                <span>1-on-1 With Your Developer</span>
               </div>
             </div>
           </div>

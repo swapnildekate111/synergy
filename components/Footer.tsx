@@ -11,36 +11,23 @@ export default function Footer() {
           <div className="lg:col-span-2 flex flex-col gap-4 pr-0 lg:pr-8">
             <Link href="#" className="flex items-center gap-3 w-fit group">
               <div className="w-9 h-9 rounded-[10px] bg-[#191a23] border-2 border-[#191a23] flex items-center justify-center shadow-[0_2px_0_#1a1b24] group-hover:bg-[#b9ff66] transition-colors">
-                <svg
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5 text-[#b9ff66] group-hover:text-[#191a23] transition-colors"
-                >
-                  <circle cx="10" cy="10" r="5" fill="currentColor" />
-                  <circle cx="22" cy="10" r="4" fill="currentColor" />
-                  <circle cx="16" cy="22" r="6" fill="currentColor" />
-                  <path
-                    d="M10 10L16 22M22 10L16 22"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <span className="text-xs font-black tracking-tight text-[#b9ff66] group-hover:text-[#191a23] transition-colors select-none">
+                  SD
+                </span>
               </div>
               <span className="text-2xl font-bold tracking-tight text-[#191a23]">
-                Synergy Digital
+                Swapnil Dekate
               </span>
             </Link>
 
             <p className="text-sm text-[#47464b] max-w-sm leading-relaxed">
-              Empowering small and mid-sized businesses with agile, client-owned custom software,
-              intelligent automation, and cloud platforms built for durable growth.
+              Independent freelance software engineer helping businesses build client-owned
+              custom software, automation, and cloud systems with zero vendor lock-in.
             </p>
 
             <div className="flex items-center gap-2 mt-2 text-xs font-bold text-[#191a23]">
               <Globe className="w-4 h-4 text-[#3f6900]" />
-              <span>Serving US, UK, EU, Canada, Australia &amp; UAE</span>
+              <span>Working remotely • US, UK, EU, Canada, Australia &amp; UAE</span>
             </div>
 
             <div className="pt-2">
@@ -101,22 +88,22 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Col 5: Company & Quick Links */}
+          {/* Col 5: Quick Links */}
           <div className="flex flex-col gap-1.5">
             <span className="text-sm font-bold text-[#191a23] uppercase tracking-wider mb-1">
-              Company
+              Explore
             </span>
             <a href="#how-it-works-section" className="text-sm text-[#47464b] hover:text-[#191a23] font-medium transition-colors py-1 inline-block">
-              Our 6-Step Process
+              My 6-Step Process
             </a>
             <a href="#solutions-catalog" className="text-sm text-[#47464b] hover:text-[#191a23] font-medium transition-colors py-1 inline-block">
-              Case Study Scenarios
+              Example Solutions
             </a>
             <a href="#faqs-section" className="text-sm text-[#47464b] hover:text-[#191a23] font-medium transition-colors py-1 inline-block">
-              Frequently Asked Questions
+              FAQs
             </a>
             <a href="#contact-inquiry" className="text-sm text-[#47464b] hover:text-[#191a23] font-medium transition-colors py-1 inline-block">
-              Discuss Your Project
+              Contact Me
             </a>
           </div>
         </div>

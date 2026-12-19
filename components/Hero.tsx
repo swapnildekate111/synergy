@@ -14,23 +14,23 @@ export default function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#b9ff66] opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#3f6900]" />
             </span>
-            <span>Serving SMBs across US • UK • Canada • EU • Australia • UAE</span>
+            <span>Available for freelance work • US • UK • Canada • EU • AU • UAE</span>
           </div>
 
           {/* Primary Display Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-[58px] text-[#191a23] font-bold tracking-tight leading-[1.12]">
-            Build a smarter,{" "}
+            Hi, I&apos;m Swapnil Dekate. I build{" "}
             <span className="bg-[#b9ff66] text-[#191a23] border-2 border-[#191a23] px-2.5 py-0.5 rounded-[12px] inline-block shadow-[0_4px_0_#1a1b24] -rotate-1 mx-1">
-              more connected
+              client-owned
             </span>{" "}
-            business.
+            software.
           </h1>
 
           {/* Subheadline */}
           <p className="text-base sm:text-lg text-[#47464b] max-w-xl leading-relaxed">
-            From websites and custom business applications to analytics, AI solutions,
-            and ongoing technical management, get the digital capabilities your
-            business needs without building an internal technology department.
+            I&apos;m an independent software engineer helping businesses build websites,
+            custom web and mobile apps, analytics, AI workflows, and cloud setups.
+            Work directly with the person writing your code—no agency layers or vendor lock-in.
           </p>
 
           {/* CTA Action Pair */}
@@ -47,7 +47,7 @@ export default function Hero() {
               href="#services-catalog"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-[14px] bg-transparent text-[#191a23] text-base sm:text-lg font-bold border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] hover:bg-white hover:shadow-[0_2px_0_#1a1b24] hover:translate-y-[3px] active:translate-y-[5px] active:shadow-none transition-all duration-200"
             >
-              <span>Explore Our Services</span>
+              <span>Explore My Services</span>
               <ArrowRight className="w-5 h-5" />
             </a>
           </div>
@@ -55,7 +55,7 @@ export default function Hero() {
           {/* Confidence Stamp */}
           <div className="flex items-center gap-2 text-xs font-semibold text-[#47464b] pt-1">
             <ShieldCheck className="w-4 h-4 text-[#3f6900]" />
-            <span>100% Client IP Ownership • Zero Vendor Lock-In • Milestone Fixed Pricing</span>
+            <span>100% Client IP Ownership • Direct 1-on-1 Collaboration • Fixed Milestone Pricing</span>
           </div>
         </div>
 

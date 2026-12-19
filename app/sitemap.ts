@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://synergydigital.dev";
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://swapnildekate.dev"
+  ).replace(/\/$/, "");
 
   return [
     {

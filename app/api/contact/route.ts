@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     }
 
     if (!email || typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
-      return NextResponse.json({ error: "Valid business email is required." }, { status: 400 });
+      return NextResponse.json({ error: "Valid email address is required." }, { status: 400 });
     }
 
     if (!overview || typeof overview !== "string" || overview.trim().length < 5) {

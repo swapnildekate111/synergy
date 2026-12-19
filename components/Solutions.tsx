@@ -25,7 +25,7 @@ const SCENARIOS = [
     metrics: [
       "70% reduction in inbound booking phone calls",
       "Instant credit card deposit processing",
-      "Zero double-bookings across 8 branch branches",
+      "Zero double-bookings across 8 branches",
     ],
     architecture: "Booking App Engine",
     theme: "dark",
@@ -155,7 +155,7 @@ export default function Solutions() {
                       : "text-[#191a23] hover:bg-[#191a23]/5"
                   }`}
                 >
-                  <span>Read Story</span>
+                  <span>Discuss a Similar Build</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>

@@ -77,8 +77,8 @@ export default function ContactSection() {
               </h2>
 
               <p className="text-base sm:text-lg text-[#47464b] mb-8 leading-relaxed">
-                Tell us about your operational bottlenecks or the digital system you need.
-                We&apos;ll review your requirements and provide a clear, plain-English roadmap.
+                Tell me about your operational bottlenecks or the digital system you need.
+                I&apos;ll review your requirements and get back to you with a clear, plain-English plan.
               </p>
 
               {/* Direct Contact Signals */}
@@ -88,7 +88,7 @@ export default function ContactSection() {
                     <Clock className="w-5 h-5" />
                   </div>
                   <span className="text-sm sm:text-base font-bold text-[#191a23]">
-                    Response within 24 business hours guaranteed
+                    Personal reply within 24 business hours
                   </span>
                 </div>
 
@@ -97,7 +97,7 @@ export default function ContactSection() {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <span className="text-sm sm:text-base font-bold text-[#191a23]">
-                    Mutual Non-Disclosure Agreement (NDA) on request
+                    Mutual NDA available on request
                   </span>
                 </div>
 
@@ -106,16 +106,16 @@ export default function ContactSection() {
                     <FileCode className="w-5 h-5" />
                   </div>
                   <span className="text-sm sm:text-base font-bold text-[#191a23]">
-                    Free initial architectural breakdown
+                    Free initial project &amp; architecture review
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Strategic Partner Reassurance */}
+            {/* Direct Freelancer Reassurance */}
             <div className="p-5 rounded-[20px] bg-[#b9ff66] border-2 border-[#191a23] shadow-[0_4px_0_#1a1b24] mt-2">
               <p className="text-sm font-bold text-[#191a23] leading-relaxed">
-                &ldquo;We talk to you as strategic business partners, not commission-driven software sales reps.&rdquo;
+                &ldquo;You work directly with me from our first call to final launch—no account managers, handoffs, or sales reps.&rdquo;
               </p>
             </div>
           </div>
@@ -132,13 +132,13 @@ export default function ContactSection() {
                 </h3>
                 <p className="text-sm sm:text-base text-[#47464b] max-w-md leading-relaxed mb-6">
                   Thank you, <span className="font-bold text-[#191a23]">{formData.name}</span>.
-                  A senior technology strategist will review your requirements for{" "}
-                  <span className="font-bold text-[#191a23]">{formData.company || "your business"}</span>{" "}
-                  and reach out at <span className="font-bold text-[#191a23]">{formData.email}</span> within 24 business hours.
+                  I&apos;ll personally review your requirements for{" "}
+                  <span className="font-bold text-[#191a23]">{formData.company || "your project"}</span>{" "}
+                  and reply to <span className="font-bold text-[#191a23]">{formData.email}</span> within 24 business hours.
                 </p>
 
                 <div className="p-4 rounded-xl bg-[#b9ff66]/20 border-2 border-[#191a23] text-xs font-bold text-[#191a23] max-w-md mb-6">
-                  🔒 Your brief is confidential. A mutual NDA will be sent alongside our scoping roadmap.
+                  🔒 Your brief is confidential. Happy to sign a mutual NDA before we dive deeper.
                 </div>
 
                 <button
@@ -182,13 +182,13 @@ export default function ContactSection() {
                     />
                   </div>
 
-                  {/* Business Email */}
+                  {/* Email Address */}
                   <div>
                     <label
                       htmlFor="form-email"
                       className="block text-xs sm:text-sm font-bold text-[#191a23] mb-1"
                     >
-                      Business Email *
+                      Email Address *
                     </label>
                     <input
                       id="form-email"
@@ -197,29 +197,28 @@ export default function ContactSection() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="sarah@company.com"
+                      placeholder="you@example.com"
                       className="w-full px-4 py-3 rounded-[12px] bg-white border-2 border-[#191a23] text-[#191a23] text-sm font-medium focus:bg-[#fafaf7] focus:outline-none focus:shadow-[0_2px_0_#1a1b24] transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Company Name */}
+                  {/* Company / Organization (Optional) */}
                   <div>
                     <label
                       htmlFor="form-company"
                       className="block text-xs sm:text-sm font-bold text-[#191a23] mb-1"
                     >
-                      Company Name *
+                      Company / Organization (optional)
                     </label>
                     <input
                       id="form-company"
                       name="company"
                       type="text"
-                      required
                       value={formData.company}
                       onChange={handleChange}
-                      placeholder="Apex Logistics LLC"
+                      placeholder="e.g. Apex Logistics or Solo Project"
                       className="w-full px-4 py-3 rounded-[12px] bg-white border-2 border-[#191a23] text-[#191a23] text-sm font-medium focus:bg-[#fafaf7] focus:outline-none focus:shadow-[0_2px_0_#1a1b24] transition-all"
                     />
                   </div>
@@ -306,7 +305,7 @@ export default function ContactSection() {
                   </button>
 
                   <p className="text-xs text-[#77767c] text-center mt-3">
-                    🔒 We respond within 24 business hours with an initial architectural consultation. No sales spam.
+                    🔒 I respond personally within 24 business hours. No sales spam, ever.
                   </p>
                 </div>
               </form>

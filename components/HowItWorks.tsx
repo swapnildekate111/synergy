@@ -6,7 +6,7 @@ const STEPS = [
     number: "01",
     icon: Search,
     title: "Discovery",
-    desc: "Understanding your operational bottlenecks, business goals, and current toolchain through focused scoping sessions.",
+    desc: "I learn your operational bottlenecks, business goals, and current tools through focused 1-on-1 scoping calls.",
     deliverable: "Scope Brief & Technical Spec",
   },
   {
@@ -14,7 +14,7 @@ const STEPS = [
     icon: Compass,
     title: "Planning",
     desc: "Defining architecture, fixed milestones, transparent pricing, and setting up client-account prerequisites.",
-    deliverable: "Fixed-Price Roadmaps",
+    deliverable: "Fixed-Price Roadmap",
   },
   {
     number: "03",
@@ -28,21 +28,21 @@ const STEPS = [
     icon: CheckCircle2,
     title: "Quality Assurance",
     desc: "Rigorous functional, security, performance, stress, and cross-device testing to prevent post-launch disruptions.",
-    deliverable: "Security & QA Audits",
+    deliverable: "QA & Security Checks",
   },
   {
     number: "05",
     icon: Rocket,
     title: "Deployment & Handover",
-    desc: "Production launch in your accounts, delivering full documentation, blueprints, and hands-on developer walk-throughs.",
+    desc: "Production launch in your accounts, delivering full documentation, blueprints, and a hands-on walkthrough call.",
     deliverable: "Turnkey Production Handover",
   },
   {
     number: "06",
     icon: Headphones,
     title: "Ongoing Support",
-    desc: "Optional retainer for proactive monitoring, dependency updates, new feature releases, and dedicated SLA response times.",
-    deliverable: "Guaranteed SLA Monitoring",
+    desc: "Optional monthly retainer for proactive monitoring, dependency updates, new features, and fast response times.",
+    deliverable: "Ongoing Technical Support",
   },
 ];
 

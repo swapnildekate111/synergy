@@ -13,8 +13,8 @@ export default function Services() {
           Services
         </div>
         <p className="text-base sm:text-lg text-[#47464b] max-w-xl">
-          At Synergy Digital, we design and build modern software engineered around
-          your specific operational workflows.
+          I design and build modern software engineered directly around your
+          specific workflows—with no handoffs to junior teams.
         </p>
       </div>
 
@@ -221,7 +221,7 @@ export default function Services() {
                 Digital Transformation &amp; Management
               </span>
               <p className="text-sm sm:text-base text-[#47464b] mt-2 max-w-xs leading-relaxed">
-                Replace physical paperwork and rigid legacy tools with scalable digital systems, complete with ongoing operational stewardship.
+                Replace physical paperwork and rigid legacy tools with scalable digital systems, complete with ongoing technical support.
               </p>
             </div>
             {/* SVG Illustration: Modernization Gears */}

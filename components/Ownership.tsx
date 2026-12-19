@@ -6,14 +6,14 @@ const OWNERSHIP_PILLARS = [
     step: "01",
     icon: Code2,
     title: "Client-Owned Code",
-    desc: "All source code belongs to your company from day one in your own GitHub or GitLab repositories.",
+    desc: "All source code belongs to you from day one in your own GitHub or GitLab repositories.",
     details: "Zero proprietary forks or hidden modules.",
   },
   {
     step: "02",
     icon: Cloud,
     title: "Your Cloud & Accounts",
-    desc: "AWS, Google Cloud, Azure, and database clusters established under your direct organizational billing.",
+    desc: "AWS, Google Cloud, Azure, and database clusters established under your direct account billing.",
     details: "Direct administrator credentials in your custody.",
   },
   {
@@ -52,8 +52,8 @@ export default function Ownership() {
             You own the code. You own the data. No vendor lock-in.
           </h2>
           <p className="text-base sm:text-lg text-[#c6c5d0] leading-relaxed">
-            Technology should empower your business, not hold it hostage. We build directly inside
-            your accounts, hand over complete documentation, and keep you in total sovereign control.
+            Technology should empower your business, not hold it hostage. I build directly inside
+            your accounts, hand over complete documentation, and keep you in total control.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function Ownership() {
             href="#contact-inquiry"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#b9ff66] text-[#191a23] font-bold text-sm hover:bg-white transition-all shadow-[0_3px_0_#000000] hover:translate-y-[1px]"
           >
-            <span>Verify Our IP Contract Guarantee</span>
+            <span>Review My IP Guarantee</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>

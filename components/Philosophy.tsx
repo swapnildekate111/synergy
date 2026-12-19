@@ -8,7 +8,7 @@ const NON_NEGOTIABLES = [
   },
   {
     title: "100% IP Assignment",
-    desc: "Formal assignment agreements transferring all rights to your business in writing.",
+    desc: "Formal written agreement transferring all rights to you upon project completion.",
   },
   {
     title: "Zero Lock-In Traps",
@@ -19,8 +19,8 @@ const NON_NEGOTIABLES = [
     desc: "Comprehensive runbooks, API schemas, and deployment instructions on day one.",
   },
   {
-    title: "Direct Engineer Slack",
-    desc: "Shared Slack or Teams channels with the real engineers writing your software.",
+    title: "Direct Slack Access",
+    desc: "Shared Slack, WhatsApp, or Teams channel directly with me—the developer writing your code.",
   },
   {
     title: "Fixed-Price Milestones",
@@ -36,7 +36,7 @@ export default function Philosophy() {
         <div className="lg:col-span-5 bg-[#191a23] text-white rounded-[32px] p-6 sm:p-8 lg:p-9 border-2 border-[#191a23] shadow-[0_6px_0_#1a1b24] flex flex-col justify-between">
           <div>
             <div className="px-3.5 py-1 rounded-[8px] bg-[#b9ff66] text-[#191a23] text-xs font-bold uppercase tracking-wider w-fit mb-4">
-              Our Philosophy
+              My Philosophy
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">
@@ -45,8 +45,8 @@ export default function Philosophy() {
 
             <p className="text-sm sm:text-base text-[#c6c5d0] mb-6 leading-relaxed">
               You don&apos;t need technical jargon or engineering buzzwords. You need
-              systems that reliably work, increase output, satisfy customers, and add
-              tangible value to your enterprise.
+              systems that reliably work, save time, satisfy customers, and add
+              real value to your business.
             </p>
 
             <div className="space-y-4 pt-4 border-t border-white/10">
@@ -59,7 +59,7 @@ export default function Philosophy() {
                     Plain-English Communication
                   </h4>
                   <p className="text-xs sm:text-sm text-[#c6c5d0] mt-0.5">
-                    Zero developer acronyms. We explain architecture in terms of operational impact.
+                    Zero developer acronyms. I explain technical decisions in terms of real business impact.
                   </p>
                 </div>
               </div>
@@ -84,7 +84,7 @@ export default function Philosophy() {
                 </div>
                 <div>
                   <h4 className="text-sm sm:text-base font-bold text-white">
-                    Weekly Executive Recaps
+                    Weekly Progress Recaps
                   </h4>
                   <p className="text-xs sm:text-sm text-[#c6c5d0] mt-0.5">
                     Brief 5-minute video summaries every Friday covering exact progress and milestones.
@@ -96,9 +96,9 @@ export default function Philosophy() {
 
           <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between">
             <span className="text-xs font-bold text-[#b9ff66] uppercase tracking-wider">
-              Guaranteed Delivery Standards
+              Personal Delivery Standards
             </span>
-            <span className="text-xs text-[#c6c5d0]">Direct Founder Oversight</span>
+            <span className="text-xs text-[#c6c5d0]">Built Directly by Swapnil</span>
           </div>
         </div>
 
@@ -136,7 +136,7 @@ export default function Philosophy() {
 
           <div className="p-4 rounded-[16px] bg-[#eeeeee] border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <span className="text-xs sm:text-sm font-semibold text-[#191a23]">
-              Need a custom contract rider for enterprise compliance or data protection?
+              Need a simple NDA or custom contract terms before getting started?
             </span>
             <a
               href="#contact-inquiry"

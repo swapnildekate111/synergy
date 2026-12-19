@@ -27,7 +27,7 @@ export default function NotFound() {
           className="w-full py-3.5 px-6 rounded-full bg-[#191a23] text-white font-bold text-sm border-2 border-[#191a23] shadow-[0_4px_0_#1a1b24] hover:bg-[#b9ff66] hover:text-[#191a23] hover:shadow-[0_2px_0_#1a1b24] hover:translate-y-[2px] active:translate-y-[4px] active:shadow-none transition-all inline-flex items-center justify-center gap-2"
         >
           <Home className="w-4 h-4" />
-          <span>Back to Command Center</span>
+          <span>Back to Home</span>
         </Link>
       </div>
 

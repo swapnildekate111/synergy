@@ -1,6 +1,5 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 import { AlertCircle, RotateCcw } from "lucide-react";
 
@@ -12,7 +11,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    console.error("Global runtime error:", error);
   }, [error]);
 
   return (
@@ -28,7 +27,7 @@ export default function GlobalError({
           </h1>
 
           <p className="text-sm sm:text-base text-[#47464b] mb-8 leading-relaxed">
-            An unexpected error occurred. The telemetry event has been automatically captured by Sentry.
+            An unexpected error occurred. Please try again to reload the page.
           </p>
 
           <button

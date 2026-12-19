@@ -12,27 +12,27 @@ interface FaqItem {
 const FAQS: FaqItem[] = [
   {
     number: "01",
-    question: "What types of businesses do you work with?",
+    question: "What types of clients and businesses do you work with?",
     answer:
-      "We primarily partner with small and mid-sized businesses (SMBs), distributors, field service contractors, healthcare clinics, e-commerce brands, and traditional non-technical companies that have outgrown off-the-shelf software or unwieldy spreadsheets.",
+      "I primarily work with small and mid-sized businesses (SMBs), founders, distributors, field service contractors, clinics, e-commerce brands, and non-technical teams that have outgrown off-the-shelf software or messy spreadsheets.",
   },
   {
     number: "02",
-    question: "Can you build software specifically tailored to my business workflows?",
+    question: "Can you build software specifically tailored to my workflows?",
     answer:
-      "Yes, custom engineering is our core specialty. We map our code around your exact operational rules, role permissions, client billing requirements, and supply chains—rather than forcing you to adjust your business to a generic tool.",
+      "Yes, custom engineering is my core specialty. I build software around your exact operational rules, role permissions, billing requirements, and workflows—rather than forcing you to bend your business to a generic tool.",
   },
   {
     number: "03",
     question: "How is project pricing and scope determined?",
     answer:
-      "We provide fixed-price quotes with clearly documented scope phases. Every deliverable is tied to an explicit review milestone, ensuring zero budgetary surprises or billing creep.",
+      "I provide fixed-price quotes with clearly documented scope phases. Every deliverable is tied to an explicit review milestone, so there are no surprise invoices or scope creep.",
   },
   {
     number: "04",
     question: "Will I truly own all source code and intellectual property?",
     answer:
-      "Unconditionally yes. All source code, database architectures, graphics, and documentation are transferred to your company upon invoice completion. We do not retain licensing claims or proprietary dependencies.",
+      "Unconditionally yes. All source code, database architectures, graphics, and documentation are transferred to you upon invoice completion. I do not retain licensing claims or proprietary dependencies.",
   },
   {
     number: "05",
@@ -44,19 +44,19 @@ const FAQS: FaqItem[] = [
     number: "06",
     question: "Can you manage and maintain the software after launch?",
     answer:
-      "Yes. We offer flexible ongoing stewardship retainers for monitoring, operating system and library patches, automated backup checks, and agile ongoing feature enhancement.",
+      "Yes. I offer flexible monthly retainers for monitoring, operating system and library patches, automated backup checks, and ongoing feature enhancements.",
   },
   {
     number: "07",
-    question: "Can you modernize an existing legacy business website or internal application?",
+    question: "Can you modernize an existing legacy website or internal application?",
     answer:
-      "Absolutely. We perform zero-downtime refactors, database migrations, and UI/UX modernization on legacy PHP, ASP.NET, Access, or Excel tools, safely modernizing your tech stack without business halts.",
+      "Absolutely. I handle zero-downtime refactors, database migrations, and UI/UX modernization on legacy PHP, ASP.NET, Access, or Excel tools—upgrading your stack without halting operations.",
   },
   {
     number: "08",
     question: "Do you work with international clients across different time zones?",
     answer:
-      "Yes, our teams operate in synchronized shifts to guarantee overlapping working hours for businesses in North America (EST/CST/PST), the United Kingdom, Europe (CET), Australia (AEST), and the UAE.",
+      "Yes. I work remotely with clients worldwide and keep flexible overlap hours for North America (EST/CST/PST), the United Kingdom, Europe (CET), Australia (AEST), and the UAE—paired with clear async video updates.",
   },
 ];
 

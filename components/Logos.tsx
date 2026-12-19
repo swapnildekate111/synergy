@@ -44,7 +44,7 @@ export default function Logos() {
       <div className="pt-6 border-t-2 border-[#191a23]/15">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#191a23]">
-            Technology Partners for Growing Businesses
+            Tools &amp; Platforms I Build With
           </span>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
@@ -70,7 +70,7 @@ export default function Logos() {
       <div className="mt-8 p-4 sm:p-5 rounded-[20px] bg-white border-2 border-[#191a23] shadow-[0_4px_0_#1a1b24] overflow-hidden">
         <div className="flex items-center justify-between gap-4 mb-3 pb-2 border-b border-[#e2e2e2]">
           <span className="text-xs font-bold text-[#47464b] uppercase tracking-wider">
-            Verified Cloud &amp; Engineering Toolchains
+            My Core Cloud &amp; Engineering Stack
           </span>
           <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#b9ff66] text-[#191a23] border border-[#191a23]">
             Zero Proprietary Runtimes

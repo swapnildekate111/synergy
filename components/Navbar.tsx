@@ -58,29 +58,16 @@ export default function Navbar() {
             onClick={() => setActiveSection("Home")}
           >
             <div className="w-10 h-10 rounded-[10px] bg-[#191a23] border-2 border-[#191a23] flex items-center justify-center shadow-[0_3px_0_#1a1b24] group-hover:bg-[#b9ff66] transition-colors">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-6 h-6 text-[#b9ff66] group-hover:text-[#191a23] transition-colors"
-              >
-                <circle cx="10" cy="10" r="5" fill="currentColor" />
-                <circle cx="22" cy="10" r="4" fill="currentColor" />
-                <circle cx="16" cy="22" r="6" fill="currentColor" />
-                <path
-                  d="M10 10L16 22M22 10L16 22"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <span className="text-sm font-black tracking-tight text-[#b9ff66] group-hover:text-[#191a23] transition-colors select-none">
+                SD
+              </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold tracking-tight text-[#191a23]">
-                Synergy
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-[#191a23] whitespace-nowrap">
+                Swapnil Dekate
               </span>
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#77767c] -mt-1">
-                Digital Solutions
+                Independent Engineer
               </span>
             </div>
           </Link>
@@ -168,7 +155,7 @@ export default function Navbar() {
                 </a>
 
                 <div className="text-center text-xs font-semibold text-[#77767c] pt-2">
-                  Serving US • UK • Canada • EU • Australia • UAE
+                  Working remotely with clients • US • UK • Canada • EU • AU • UAE
                 </div>
               </div>
             </div>

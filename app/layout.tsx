@@ -9,11 +9,18 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://swapnildekate.dev"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  title: "Synergy Digital Solutions — Custom Software, Web & Cloud Engineering",
+  title: "Swapnil Dekate — Independent Software Engineer & Freelance Consultant",
   description:
-    "Empowering growing SMBs with client-owned custom web applications, mobile apps, analytics, and cloud engineering with zero vendor lock-in.",
+    "Independent freelance software engineer helping growing businesses build client-owned web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
   keywords: [
+    "Swapnil Dekate",
+    "freelance software engineer",
+    "independent developer",
     "custom software development",
     "web application development",
     "mobile app development",
@@ -25,17 +32,18 @@ export const metadata: Metadata = {
     "IP sovereignty",
   ],
   openGraph: {
-    title: "Synergy Digital Solutions — Custom Software, Web & Cloud Engineering",
+    title: "Swapnil Dekate — Independent Software Engineer & Freelance Consultant",
     description:
-      "Empowering growing SMBs with client-owned custom web applications, mobile apps, analytics, and cloud engineering with zero vendor lock-in.",
+      "Work directly with Swapnil Dekate to build client-owned web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
     type: "website",
-    siteName: "Synergy Digital Solutions",
+    siteName: "Swapnil Dekate",
+    url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Synergy Digital Solutions — Custom Software, Web & Cloud Engineering",
+    title: "Swapnil Dekate — Independent Software Engineer & Freelance Consultant",
     description:
-      "Empowering growing SMBs with client-owned custom web applications, mobile apps, analytics, and cloud engineering with zero vendor lock-in.",
+      "Work directly with Swapnil Dekate to build client-owned web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
   },
 };
 
@@ -47,13 +55,13 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Synergy Digital Solutions",
+  "@type": "Person",
+  name: "Swapnil Dekate",
+  jobTitle: "Independent Software Engineer & Freelance Consultant",
   description:
-    "Empowering growing SMBs with client-owned custom web applications, mobile apps, analytics, and cloud engineering with zero vendor lock-in.",
-  url: "https://synergydigital.dev",
-  areaServed: ["US", "GB", "CA", "EU", "AU", "AE"],
-  serviceType: [
+    "Independent freelance software engineer building client-owned custom web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
+  url: siteUrl,
+  knowsAbout: [
     "Web Application Development",
     "Mobile App Development",
     "Data Analytics & Business Intelligence",
