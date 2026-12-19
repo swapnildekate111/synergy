@@ -9,9 +9,9 @@ export default function Services() {
     >
       {/* Section Indicator and Header */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 sm:mb-12">
-        <div className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
+        <h2 className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
           Services
-        </div>
+        </h2>
         <p className="text-base sm:text-lg text-[#47464b] max-w-xl">
           I design and build modern software engineered directly around your
           specific workflows—with no handoffs to junior teams.
@@ -24,9 +24,9 @@ export default function Services() {
         <div className="rounded-[32px] p-6 sm:p-8 lg:p-9 bg-white border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] flex flex-col justify-between h-full min-h-[320px] group hover:-translate-y-1 hover:shadow-[0_7px_0_#1a1b24] transition-all">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-[8px] bg-[#e8e8e8] text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/20">
+              <h3 className="px-3 py-1 rounded-[8px] bg-[#e8e8e8] text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/20">
                 Web Applications &amp; Custom Software
-              </span>
+              </h3>
               <p className="text-sm sm:text-base text-[#47464b] mt-2 max-w-xs leading-relaxed">
                 Custom business portals, client portals, booking systems, and workflow engines that eliminate fragmented software.
               </p>
@@ -63,9 +63,9 @@ export default function Services() {
         <div className="rounded-[32px] p-6 sm:p-8 lg:p-9 bg-[#b9ff66] border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] flex flex-col justify-between h-full min-h-[320px] group hover:-translate-y-1 hover:shadow-[0_7px_0_#1a1b24] transition-all">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-[8px] bg-white text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/30">
+              <h3 className="px-3 py-1 rounded-[8px] bg-white text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/30">
                 Android &amp; Mobile Applications
-              </span>
+              </h3>
               <p className="text-sm sm:text-base text-[#2e4f00] font-medium mt-2 max-w-xs leading-relaxed">
                 Customer-facing mobile apps, workforce field reporting tools, barcode scanning, and native offline-first workflows.
               </p>
@@ -99,9 +99,9 @@ export default function Services() {
         <div className="rounded-[32px] p-6 sm:p-8 lg:p-9 bg-[#191a23] text-white border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] flex flex-col justify-between h-full min-h-[320px] group hover:-translate-y-1 hover:shadow-[0_7px_0_#1a1b24] transition-all">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-[8px] bg-white text-[#191a23] text-lg sm:text-xl font-bold w-fit">
+              <h3 className="px-3 py-1 rounded-[8px] bg-white text-[#191a23] text-lg sm:text-xl font-bold w-fit">
                 Data Analytics &amp; Business Intelligence
-              </span>
+              </h3>
               <p className="text-sm sm:text-base text-[#c6c5d0] mt-2 max-w-xs leading-relaxed">
                 Turn disconnected spreadsheets into real-time KPI dashboards, automated financial summaries, and executive decision tools.
               </p>
@@ -136,9 +136,9 @@ export default function Services() {
         <div className="rounded-[32px] p-6 sm:p-8 lg:p-9 bg-[#191a23] text-white border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] flex flex-col justify-between h-full min-h-[320px] group hover:-translate-y-1 hover:shadow-[0_7px_0_#1a1b24] transition-all">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-[8px] bg-[#b9ff66] text-[#191a23] text-lg sm:text-xl font-bold w-fit">
+              <h3 className="px-3 py-1 rounded-[8px] bg-[#b9ff66] text-[#191a23] text-lg sm:text-xl font-bold w-fit">
                 AI &amp; Machine Learning Solutions
-              </span>
+              </h3>
               <p className="text-sm sm:text-base text-[#c6c5d0] mt-2 max-w-xs leading-relaxed">
                 Intelligent document extraction, automated customer support agents, demand forecasting, and operational AI assistants.
               </p>
@@ -176,9 +176,9 @@ export default function Services() {
         <div className="rounded-[32px] p-6 sm:p-8 lg:p-9 bg-[#b9ff66] border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] flex flex-col justify-between h-full min-h-[320px] group hover:-translate-y-1 hover:shadow-[0_7px_0_#1a1b24] transition-all">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-[8px] bg-white text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/30">
+              <h3 className="px-3 py-1 rounded-[8px] bg-white text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/30">
                 DevOps &amp; Cloud Infrastructure
-              </span>
+              </h3>
               <p className="text-sm sm:text-base text-[#2e4f00] font-medium mt-2 max-w-xs leading-relaxed">
                 CI/CD automation, serverless setups, hardened database configurations, proactive security patches, and cloud cost containment.
               </p>
@@ -217,9 +217,9 @@ export default function Services() {
         <div className="rounded-[32px] p-6 sm:p-8 lg:p-9 bg-white border-2 border-[#191a23] shadow-[0_5px_0_#1a1b24] flex flex-col justify-between h-full min-h-[320px] group hover:-translate-y-1 hover:shadow-[0_7px_0_#1a1b24] transition-all">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <span className="px-3 py-1 rounded-[8px] bg-[#b9ff66] text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/20">
+              <h3 className="px-3 py-1 rounded-[8px] bg-[#b9ff66] text-[#191a23] text-lg sm:text-xl font-bold w-fit border border-[#191a23]/20">
                 Digital Transformation &amp; Management
-              </span>
+              </h3>
               <p className="text-sm sm:text-base text-[#47464b] mt-2 max-w-xs leading-relaxed">
                 Replace physical paperwork and rigid legacy tools with scalable digital systems, complete with ongoing technical support.
               </p>

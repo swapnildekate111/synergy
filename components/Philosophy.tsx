@@ -39,9 +39,9 @@ export default function Philosophy() {
               My Philosophy
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">
               Built for Business Leaders, Not Technologists
-            </h3>
+            </h2>
 
             <p className="text-sm sm:text-base text-[#c6c5d0] mb-6 leading-relaxed">
               You don&apos;t need technical jargon or engineering buzzwords. You need
@@ -55,9 +55,9 @@ export default function Philosophy() {
                   <Languages className="w-5 h-5 text-[#b9ff66]" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-white">
+                  <h3 className="text-sm sm:text-base font-bold text-white">
                     Plain-English Communication
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-sm text-[#c6c5d0] mt-0.5">
                     Zero developer acronyms. I explain technical decisions in terms of real business impact.
                   </p>
@@ -69,9 +69,9 @@ export default function Philosophy() {
                   <TrendingUp className="w-5 h-5 text-[#b9ff66]" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-white">
+                  <h3 className="text-sm sm:text-base font-bold text-white">
                     Business Outcome Orientation
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-sm text-[#c6c5d0] mt-0.5">
                     Every sprint focuses on measurable business value: faster cycles, lower costs, or more revenue.
                   </p>
@@ -83,9 +83,9 @@ export default function Philosophy() {
                   <Calendar className="w-5 h-5 text-[#b9ff66]" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-white">
+                  <h3 className="text-sm sm:text-base font-bold text-white">
                     Weekly Progress Recaps
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-sm text-[#c6c5d0] mt-0.5">
                     Brief 5-minute video summaries every Friday covering exact progress and milestones.
                   </p>
@@ -108,9 +108,9 @@ export default function Philosophy() {
             <div className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
               Commitments
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-[#191a23]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#191a23]">
               The 6 Non-Negotiables
-            </h3>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -123,9 +123,9 @@ export default function Philosophy() {
                   <CheckSquare className="w-5 h-5 text-[#191a23]" />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-[#191a23] leading-snug">
+                  <h3 className="text-base font-bold text-[#191a23] leading-snug">
                     {item.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-sm text-[#47464b] mt-1 leading-relaxed">
                     {item.desc}
                   </p>

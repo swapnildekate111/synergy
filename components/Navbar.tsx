@@ -5,25 +5,67 @@ import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
-  { name: "Home", href: "#" },
-  { name: "Services", href: "#services-catalog" },
-  { name: "Solutions", href: "#solutions-catalog" },
-  { name: "Ownership", href: "#ownership-section" },
-  { name: "How It Works", href: "#how-it-works-section" },
-  { name: "FAQs", href: "#faqs-section" },
-];
+  { name: "Home", href: "#", sectionId: null },
+  { name: "Services", href: "#services-catalog", sectionId: "services-catalog" },
+  { name: "Solutions", href: "#solutions-catalog", sectionId: "solutions-catalog" },
+  { name: "Ownership", href: "#ownership-section", sectionId: "ownership-section" },
+  { name: "How It Works", href: "#how-it-works-section", sectionId: "how-it-works-section" },
+  { name: "FAQs", href: "#faqs-section", sectionId: "faqs-section" },
+] as const;
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("Home");
+  const [activeSection, setActiveSection] = useState<string>("Home");
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      if (window.scrollY < 160) {
+        setActiveSection("Home");
+      }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionEntries = NAV_LINKS.filter(
+      (link): link is (typeof NAV_LINKS)[number] & { sectionId: string } =>
+        link.sectionId !== null
+    );
+    const elements: Array<{ name: string; el: HTMLElement }> = [];
+    for (const entry of sectionEntries) {
+      const el = document.getElementById(entry.sectionId);
+      if (el) {
+        elements.push({ name: entry.name, el });
+      }
+    }
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0) {
+          const match = elements.find((item) => item.el === visible[0].target);
+          if (match) {
+            setActiveSection(match.name);
+          }
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+    );
+
+    for (const item of elements) {
+      observer.observe(item.el);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -32,8 +74,26 @@ export default function Navbar() {
         setIsOpen(false);
       }
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024 && isOpen) {
+        setIsOpen(false);
+      }
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isOpen]);
 
   const handleLinkClick = (name: string) => {
@@ -54,8 +114,8 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link
             href="#"
-            className="flex items-center gap-3 group focus:outline-none"
-            onClick={() => setActiveSection("Home")}
+            className="flex items-center gap-3 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#191a23] focus-visible:ring-offset-2"
+            onClick={() => handleLinkClick("Home")}
           >
             <div className="w-10 h-10 rounded-[10px] bg-[#191a23] border-2 border-[#191a23] flex items-center justify-center shadow-[0_3px_0_#1a1b24] group-hover:bg-[#b9ff66] transition-colors">
               <span className="text-sm font-black tracking-tight text-[#b9ff66] group-hover:text-[#191a23] transition-colors select-none">
@@ -73,7 +133,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.name;
               return (
@@ -81,6 +141,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => handleLinkClick(link.name)}
+                  aria-current={isActive ? "location" : undefined}
                   className={`text-[15px] font-semibold transition-all py-1 border-b-2 ${
                     isActive
                       ? "text-[#191a23] border-[#191a23] font-bold"
@@ -107,7 +168,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-[#eeeeee] text-[#191a23] border-2 border-[#191a23] shadow-[0_2px_0_#1a1b24] hover:bg-[#b9ff66] transition-colors focus:outline-none focus:ring-2 focus:ring-[#191a23]"
+              className="lg:hidden flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-[#eeeeee] text-[#191a23] border-2 border-[#191a23] shadow-[0_2px_0_#1a1b24] hover:bg-[#b9ff66] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#191a23]"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation-menu"
@@ -130,7 +191,7 @@ export default function Navbar() {
           {/* Drawer Menu */}
           <div className="fixed top-20 left-0 right-0 bg-[#fafaf7] border-b-4 border-[#191a23] shadow-[0_8px_0_#1a1b24] p-6 transition-all duration-300">
             <div className="flex flex-col gap-4">
-              <nav className="flex flex-col gap-2">
+              <nav aria-label="Mobile" className="flex flex-col gap-2">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.name}

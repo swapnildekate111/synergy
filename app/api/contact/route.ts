@@ -1,95 +1,73 @@
 import { NextResponse } from "next/server";
 import { Client } from "@notionhq/client";
-import { COUNTRIES } from "@/data/countries";
+import {
+  chunkNotionRichText,
+  createRateLimiter,
+  validateAndSanitizeContact,
+} from "@/lib/contact";
 
-const SERVICE_LABEL_MAP: Record<string, string> = {
-  web: "Web Applications",
-  mobile: "Mobile Apps",
-  analytics: "Data Analytics",
-  ai: "AI & ML",
-  cloud: "Cloud & DevOps",
-  transformation: "Legacy Modernization",
-};
-
-// In-memory rate limiting map: IP -> timestamp array
-const rateLimitMap = new Map<string, number[]>();
-const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const timestamps = rateLimitMap.get(ip) || [];
-  const validTimestamps = timestamps.filter((time) => now - time < RATE_LIMIT_WINDOW);
+const rateLimiter = createRateLimiter({
+  windowMs: RATE_LIMIT_WINDOW_MS,
+  maxRequests: MAX_REQUESTS_PER_WINDOW,
+});
 
-  if (validTimestamps.length >= MAX_REQUESTS_PER_WINDOW) {
-    return true;
-  }
-
-  validTimestamps.push(now);
-  rateLimitMap.set(ip, validTimestamps);
-  return false;
+function getClientIp(request: Request): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    "anonymous"
+  );
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function isConfiguredSecret(value: string | undefined): value is string {
+  return Boolean(value && value.trim().length > 0 && !value.includes("YOUR_"));
+}
 
 export async function POST(request: Request) {
   try {
-    // Basic IP rate limiting
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      request.headers.get("x-real-ip") ||
-      "anonymous";
+    const ip = getClientIp(request);
 
-    if (isRateLimited(ip)) {
+    if (rateLimiter.isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Too many inquiries sent. Please wait a minute and try again." },
-        { status: 429 }
+        {
+          status: 429,
+          headers: { "Retry-After": String(Math.ceil(RATE_LIMIT_WINDOW_MS / 1000)) },
+        }
       );
     }
 
-    const body = await request.json();
-    const { name, email, company, country, service, overview, _gotcha } = body;
-
-    // Honeypot spam defense: bots automatically fill hidden fields
-    if (_gotcha) {
-      console.warn("Honeypot triggered, dropping bot inquiry silently.");
-      return NextResponse.json({ success: true, message: "Inquiry received." });
-    }
-
-    // Input validation & sanitization
-    if (!name || typeof name !== "string" || name.trim().length === 0) {
-      return NextResponse.json({ error: "Valid full name is required." }, { status: 400 });
-    }
-
-    if (!email || typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
-      return NextResponse.json({ error: "Valid email address is required." }, { status: 400 });
-    }
-
-    if (!overview || typeof overview !== "string" || overview.trim().length < 5) {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
       return NextResponse.json(
-        { error: "Please provide a brief project overview (at least 5 characters)." },
+        { error: "Invalid JSON payload." },
         { status: 400 }
       );
     }
 
-    // Truncate payloads to prevent buffer/payload abuse
-    const cleanName = name.trim().slice(0, 100);
-    const cleanEmail = email.trim().slice(0, 150);
-    const cleanCompany = (company || "").trim().slice(0, 100);
-    const cleanOverview = overview.trim().slice(0, 5000);
+    const validation = validateAndSanitizeContact(body);
+
+    if (!validation.ok) {
+      return NextResponse.json({ error: validation.error }, { status: 400 });
+    }
+
+    if (validation.isHoneypot) {
+      console.warn("Honeypot triggered, dropping bot inquiry silently.");
+      return NextResponse.json({ success: true, message: "Inquiry received." });
+    }
+
+    const { name, email, company, countryName, serviceLabel, overview } =
+      validation.data;
 
     const notionApiKey = process.env.NOTION_API_KEY;
-    const notionDatabaseId = process.env.NOTION_DATABASE_ID || "05837d41891043a28da41a97728a9f4b";
+    const notionDatabaseId = process.env.NOTION_DATABASE_ID;
 
-    // Lookup readable country name
-    const countryObj = COUNTRIES.find((c) => c.code === country);
-    const countryName = countryObj ? countryObj.name : country || "Not specified";
-
-    // Lookup mapped service category
-    const selectedService = SERVICE_LABEL_MAP[service] || service || "Web Applications";
-
-    // If API key is set, call official Notion API
-    if (notionApiKey && !notionApiKey.includes("YOUR_")) {
+    if (isConfiguredSecret(notionApiKey) && isConfiguredSecret(notionDatabaseId)) {
       const notion = new Client({ auth: notionApiKey });
 
       await notion.pages.create({
@@ -98,38 +76,20 @@ export async function POST(request: Request) {
         },
         properties: {
           "Client Name": {
-            title: [
-              {
-                text: {
-                  content: cleanName,
-                },
-              },
-            ],
+            title: [{ text: { content: name } }],
           },
           "Business Email": {
-            email: cleanEmail,
+            email,
           },
           Company: {
-            rich_text: [
-              {
-                text: {
-                  content: cleanCompany || "N/A",
-                },
-              },
-            ],
+            rich_text: [{ text: { content: company || "N/A" } }],
           },
           "Country / Region": {
-            rich_text: [
-              {
-                text: {
-                  content: countryName,
-                },
-              },
-            ],
+            rich_text: [{ text: { content: countryName } }],
           },
           "Primary Need": {
             select: {
-              name: selectedService,
+              name: serviceLabel,
             },
           },
           Status: {
@@ -138,13 +98,7 @@ export async function POST(request: Request) {
             },
           },
           "Project Overview": {
-            rich_text: [
-              {
-                text: {
-                  content: cleanOverview,
-                },
-              },
-            ],
+            rich_text: chunkNotionRichText(overview),
           },
         },
       });
@@ -152,23 +106,32 @@ export async function POST(request: Request) {
       return NextResponse.json({
         success: true,
         destination: "notion",
-        message: "Inquiry saved directly to Notion database.",
+        message: "Inquiry saved successfully.",
       });
     }
 
-    // In development fallback / log
-    console.log("----------------------------------------");
-    console.log("📩 NEW VALIDATED INQUIRY RECEIVED:");
-    console.log({
-      name: cleanName,
-      email: cleanEmail,
-      company: cleanCompany,
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        "Contact API misconfiguration: NOTION_API_KEY or NOTION_DATABASE_ID is not set."
+      );
+      return NextResponse.json(
+        {
+          error:
+            "Contact service is temporarily unavailable. Please try again shortly.",
+        },
+        { status: 503 }
+      );
+    }
+
+    // Development-only local fallback
+    console.info("Development contact inquiry received:", {
+      name,
+      email,
+      company: company || "N/A",
       country: countryName,
-      service: selectedService,
-      overview: cleanOverview,
+      service: serviceLabel,
+      overviewLength: overview.length,
     });
-    console.log("Target Notion Database ID:", notionDatabaseId);
-    console.log("----------------------------------------");
 
     return NextResponse.json({
       success: true,
@@ -176,10 +139,9 @@ export async function POST(request: Request) {
       message: "Inquiry received successfully.",
     });
   } catch (error: unknown) {
-    console.error("Failed to submit inquiry to Notion:", error);
-    const errorMessage = error instanceof Error ? error.message : "Internal Server Error";
+    console.error("Failed to process contact inquiry:", error);
     return NextResponse.json(
-      { error: "Failed to process inquiry.", details: errorMessage },
+      { error: "Unable to process your inquiry right now. Please try again." },
       { status: 500 }
     );
   }

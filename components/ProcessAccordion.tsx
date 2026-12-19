@@ -74,9 +74,9 @@ export default function ProcessAccordion() {
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 sm:mb-12">
-        <div className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
+        <h2 className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
           FAQs
-        </div>
+        </h2>
         <p className="text-base sm:text-lg text-[#47464b] max-w-xl">
           Clear answers regarding intellectual property, technical ownership, pricing, and project timelines.
         </p>
@@ -86,6 +86,8 @@ export default function ProcessAccordion() {
       <div className="flex flex-col gap-4">
         {FAQS.map((faq, index) => {
           const isOpen = openIndex === index;
+          const buttonId = `faq-button-${faq.number}`;
+          const panelId = `faq-panel-${faq.number}`;
 
           return (
             <div
@@ -95,10 +97,12 @@ export default function ProcessAccordion() {
               }`}
             >
               <button
+                id={buttonId}
                 type="button"
                 onClick={() => toggleAccordion(index)}
-                className="w-full p-5 sm:px-8 sm:py-6 flex items-center justify-between text-left cursor-pointer transition-colors focus:outline-none"
+                className="w-full p-5 sm:px-8 sm:py-6 flex items-center justify-between text-left cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#191a23]"
                 aria-expanded={isOpen}
+                aria-controls={panelId}
               >
                 <div className="flex items-center gap-4 sm:gap-6 pr-4">
                   <span className="text-xl sm:text-2xl font-black text-[#191a23]">
@@ -115,7 +119,12 @@ export default function ProcessAccordion() {
               </button>
 
               {isOpen && (
-                <div className="px-5 sm:px-8 pb-6 animate-fadeIn">
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="px-5 sm:px-8 pb-6 animate-fadeIn"
+                >
                   <div className="border-t-2 border-[#191a23]/20 pt-4">
                     <p className="text-sm sm:text-base text-[#191a23] font-medium leading-relaxed">
                       {faq.answer}

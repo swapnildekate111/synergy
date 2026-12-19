@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Swapnil Dekate — Independent Software Engineer Portfolio
 
-## Getting Started
+Next.js 16 (App Router + Turbopack + Tailwind CSS v4) landing page and project inquiry system backed by the Notion API.
 
-First, run the development server:
+## Architecture
+
+- `app/` — App Router layout, SEO metadata (`robots.ts`, `sitemap.ts`), error boundaries (`error.tsx`, `global-error.tsx`, `not-found.tsx`), and `/api/contact` route handler.
+- `components/` — Modular landing page sections (`Navbar`, `Hero`, `Ownership`, `Services`, `Solutions`, `HowItWorks`, `Philosophy`, `ProcessAccordion`, `ContactSection`, `Footer`).
+- `lib/` — Shared domain logic and configuration:
+  - `lib/site.ts` — Canonical site URL and metadata constants.
+  - `lib/contact.ts` — Contact payload validation/sanitization, Notion 2,000-char rich-text chunking, and bounded sliding-window rate limiting.
+- `data/countries.ts` — ISO country list ordered by nominal GDP.
+- `tests/` — Unit tests executed with Node's native test runner.
+
+## Environment Variables
+
+Configure these in `.env.local` for local development and in your hosting provider (e.g. Vercel) for production:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SITE_URL=https://swapnildekate.dev
+NOTION_API_KEY=your_notion_integration_secret
+NOTION_DATABASE_ID=your_notion_database_id
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> **Note:** In development, if Notion credentials are omitted, `/api/contact` falls back to local logging. In production, missing Notion credentials return HTTP `503` so inquiries are never silently dropped.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev        # Start local dev server (http://localhost:3000)
+npm run build      # Build production bundle
+npm run start      # Start production server
+npm run lint       # Run ESLint
+npm run typecheck  # Run TypeScript compiler check
+npm test           # Run unit tests (node --test)
+```

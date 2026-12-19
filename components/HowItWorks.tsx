@@ -54,9 +54,9 @@ export default function HowItWorks() {
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 sm:mb-12">
-        <div className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
+        <h2 className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
           How It Works
-        </div>
+        </h2>
         <p className="text-base sm:text-lg text-[#47464b] max-w-xl">
           A predictable, transparent journey from idea to production deployment.
         </p>
@@ -79,9 +79,9 @@ export default function HowItWorks() {
                 </div>
               </div>
 
-              <h4 className="text-xl font-bold text-[#191a23] mb-2">
+              <h3 className="text-xl font-bold text-[#191a23] mb-2">
                 {step.title}
-              </h4>
+              </h3>
               <p className="text-sm text-[#47464b] group-hover:text-[#191a23] transition-colors leading-relaxed">
                 {step.desc}
               </p>

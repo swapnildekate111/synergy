@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -9,14 +16,13 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://swapnildekate.dev"
-).replace(/\/$/, "");
-
 export const metadata: Metadata = {
-  title: "Swapnil Dekate — Independent Software Engineer & Freelance Consultant",
-  description:
-    "Independent freelance software engineer helping growing businesses build client-owned web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
     "Swapnil Dekate",
     "freelance software engineer",
@@ -32,18 +38,16 @@ export const metadata: Metadata = {
     "IP sovereignty",
   ],
   openGraph: {
-    title: "Swapnil Dekate — Independent Software Engineer & Freelance Consultant",
-    description:
-      "Work directly with Swapnil Dekate to build client-owned web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
+    title: SITE_TITLE,
+    description: SITE_OG_DESCRIPTION,
     type: "website",
-    siteName: "Swapnil Dekate",
-    url: siteUrl,
+    siteName: SITE_NAME,
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Swapnil Dekate — Independent Software Engineer & Freelance Consultant",
-    description:
-      "Work directly with Swapnil Dekate to build client-owned web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
+    title: SITE_TITLE,
+    description: SITE_OG_DESCRIPTION,
   },
 };
 
@@ -56,11 +60,10 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Swapnil Dekate",
+  name: SITE_NAME,
   jobTitle: "Independent Software Engineer & Freelance Consultant",
-  description:
-    "Independent freelance software engineer building client-owned custom web applications, mobile apps, analytics, AI solutions, and cloud infrastructure with zero vendor lock-in.",
-  url: siteUrl,
+  description: SITE_DESCRIPTION,
+  url: SITE_URL,
   knowsAbout: [
     "Web Application Development",
     "Mobile App Development",

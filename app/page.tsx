@@ -14,11 +14,18 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-[#fafaf7] text-[#191a23]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#b9ff66] focus:text-[#191a23] focus:font-bold focus:border-2 focus:border-[#191a23] focus:shadow-[0_3px_0_#1a1b24]"
+      >
+        Skip to main content
+      </a>
+
       {/* Fixed Header & Navigation */}
       <Navbar />
 
       {/* Main Page Layout Container */}
-      <main className="flex-1 w-full pt-20">
+      <main id="main-content" className="flex-1 w-full pt-20">
         {/* Section 1: Hero */}
         <Hero />
 

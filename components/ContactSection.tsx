@@ -1,30 +1,47 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Clock, ShieldCheck, FileCode, CheckCircle2 } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  FileCode,
+  ShieldCheck,
+} from "lucide-react";
 import { COUNTRIES } from "@/data/countries";
+import { CONTACT_LIMITS, SERVICE_OPTIONS } from "@/lib/contact";
+
+const INITIAL_FORM_DATA = {
+  name: "",
+  email: "",
+  company: "",
+  country: "US",
+  service: SERVICE_OPTIONS[0].value,
+  overview: "",
+  _gotcha: "",
+};
 
 export default function ContactSection() {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    country: "US",
-    service: "web",
-    overview: "",
-  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status === "error") {
+      setStatus("idle");
+      setErrorMessage("");
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
+    setErrorMessage("");
 
     try {
       const response = await fetch("/api/contact", {
@@ -33,28 +50,31 @@ export default function ContactSection() {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        console.warn("API notice:", errorData);
+      const payload = (await response.json().catch(() => null)) as
+        | { error?: string; success?: boolean }
+        | null;
+
+      if (!response.ok || !payload?.success) {
+        setStatus("error");
+        setErrorMessage(
+          payload?.error ||
+            "Something went wrong while sending your inquiry. Please try again."
+        );
+        return;
       }
 
       setStatus("success");
-    } catch (err) {
-      console.error("Submission error:", err);
-      // Fallback gracefully so visitor sees success feedback
-      setStatus("success");
+    } catch {
+      setStatus("error");
+      setErrorMessage(
+        "Unable to reach the server. Please check your connection and try again."
+      );
     }
   };
 
   const handleReset = () => {
-    setFormData({
-      name: "",
-      email: "",
-      company: "",
-      country: "US",
-      service: "web",
-      overview: "",
-    });
+    setFormData(INITIAL_FORM_DATA);
+    setErrorMessage("");
     setStatus("idle");
   };
 
@@ -123,7 +143,11 @@ export default function ContactSection() {
           {/* Right Column: Conversion Form */}
           <div className="lg:col-span-7 bg-white rounded-[28px] border-2 border-[#191a23] p-6 sm:p-8 lg:p-9 shadow-[0_5px_0_#1a1b24]">
             {status === "success" ? (
-              <div className="py-8 flex flex-col items-center text-center">
+              <div
+                className="py-8 flex flex-col items-center text-center"
+                role="status"
+                aria-live="polite"
+              >
                 <div className="w-16 h-16 rounded-full bg-[#b9ff66] border-2 border-[#191a23] flex items-center justify-center shadow-[0_3px_0_#1a1b24] mb-4">
                   <CheckCircle2 className="w-9 h-9 text-[#191a23]" />
                 </div>
@@ -144,22 +168,35 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-6 py-2.5 rounded-full bg-[#191a23] text-white text-sm font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] hover:bg-[#b9ff66] hover:text-[#191a23] transition-all"
+                  className="px-6 py-2.5 rounded-full bg-[#191a23] text-white text-sm font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] hover:bg-[#b9ff66] hover:text-[#191a23] transition-all cursor-pointer"
                 >
                   Submit Another Inquiry
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-4 relative">
                 {/* Honeypot field for bot protection */}
                 <input
                   type="text"
                   name="_gotcha"
+                  value={formData._gotcha}
+                  onChange={handleChange}
                   tabIndex={-1}
                   autoComplete="off"
-                  className="hidden pointer-events-none absolute opacity-0 -z-50"
+                  className="absolute -left-[9999px] opacity-0 pointer-events-none h-0 w-0"
                   aria-hidden="true"
                 />
+
+                {status === "error" && errorMessage && (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="flex items-start gap-3 p-4 rounded-[14px] bg-[#ffdad6] border-2 border-[#191a23] text-[#191a23] text-sm font-semibold shadow-[0_2px_0_#1a1b24]"
+                  >
+                    <AlertCircle className="w-5 h-5 text-[#ba1a1a] flex-shrink-0 mt-0.5" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name */}
@@ -175,6 +212,7 @@ export default function ContactSection() {
                       name="name"
                       type="text"
                       required
+                      maxLength={CONTACT_LIMITS.nameMax}
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Sarah Jenkins"
@@ -195,6 +233,7 @@ export default function ContactSection() {
                       name="email"
                       type="email"
                       required
+                      maxLength={CONTACT_LIMITS.emailMax}
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@example.com"
@@ -216,6 +255,7 @@ export default function ContactSection() {
                       id="form-company"
                       name="company"
                       type="text"
+                      maxLength={CONTACT_LIMITS.companyMax}
                       value={formData.company}
                       onChange={handleChange}
                       placeholder="e.g. Apex Logistics or Solo Project"
@@ -262,12 +302,11 @@ export default function ContactSection() {
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-[12px] bg-white border-2 border-[#191a23] text-[#191a23] text-sm font-medium focus:bg-[#fafaf7] focus:outline-none focus:shadow-[0_2px_0_#1a1b24] transition-all cursor-pointer"
                   >
-                    <option value="web">Web Applications &amp; Custom Portals</option>
-                    <option value="mobile">Mobile Apps (Android &amp; iOS)</option>
-                    <option value="analytics">Data Analytics &amp; Business Intelligence</option>
-                    <option value="ai">AI &amp; Machine Learning Solutions</option>
-                    <option value="cloud">Cloud Infrastructure &amp; DevOps</option>
-                    <option value="transformation">Full Legacy Modernization</option>
+                    {SERVICE_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.formLabel}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -283,6 +322,8 @@ export default function ContactSection() {
                     id="form-overview"
                     name="overview"
                     required
+                    minLength={CONTACT_LIMITS.overviewMin}
+                    maxLength={CONTACT_LIMITS.overviewMax}
                     rows={3}
                     value={formData.overview}
                     onChange={handleChange}

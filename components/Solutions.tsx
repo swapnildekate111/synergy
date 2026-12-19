@@ -54,9 +54,9 @@ export default function Solutions() {
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 sm:mb-12">
-        <div className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
+        <h2 className="px-4 py-1.5 rounded-[10px] bg-[#b9ff66] text-[#191a23] text-xl sm:text-2xl font-bold border-2 border-[#191a23] shadow-[0_3px_0_#1a1b24] w-fit">
           Solutions
-        </div>
+        </h2>
         <p className="text-base sm:text-lg text-[#47464b] max-w-xl">
           Real operational challenges solved with purpose-built digital systems.
         </p>

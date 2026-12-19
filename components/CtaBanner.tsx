@@ -15,9 +15,9 @@ export default function CtaBanner() {
               <span>Direct Freelance Delivery</span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#191a23] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#191a23] tracking-tight leading-tight">
               Ready to modernize your operations without agency markups or technical lock-in?
-            </h3>
+            </h2>
 
             <p className="text-sm sm:text-base text-[#2e4f00] font-medium max-w-2xl leading-relaxed">
               Book a discovery call directly with me. I&apos;ll look at your workflow bottlenecks
